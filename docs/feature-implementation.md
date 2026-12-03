@@ -1,7 +1,7 @@
 description: Implement an approved task.
 ---
 
-Implement task `T0.1` to `T0.5`.
+Implement task `T0b.1` to `T0b.3`.
 
 ## Before coding
 
@@ -21,7 +21,7 @@ DO NOT test the code, I will do it myself.
 
 ## Implementation rules
 
-1. Implement `T0.1` to `T0.5`.
+1. Implement `T0b.1` to `T0b.3`.
 2. Do not implement functionality listed as out of scope.
 3. Preserve existing behavior outside this task.
 4. Do not introduce new dependencies unless the task explicitly
