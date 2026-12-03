@@ -1,0 +1,139 @@
+basics:
+  name: "Alex Morgan"
+  email: "alex.morgan@example.com"
+  phone: "+1 555 010 0100"
+  location: "San Francisco, CA"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/alexmorgan"
+    - label: "LinkedIn"
+      url: "https://linkedin.com/in/alexmorgan"
+
+education:
+  - institution: "Stanford University"
+    degree: "B.S. Computer Science"
+    start: "2020"
+    end: "2024"
+    score: "3.9/4.0"
+
+skills:
+  - group: "Languages"
+    items:
+      - name: "TypeScript"
+        aliases: ["TS"]
+      - name: "Python"
+        aliases: []
+      - name: "Go"
+        aliases: []
+      - name: "Rust"
+        aliases: []
+  - group: "Frameworks"
+    items:
+      - name: "React"
+        aliases: []
+      - name: "Node.js"
+        aliases: ["Express"]
+      - name: "Next.js"
+        aliases: []
+  - group: "DevOps"
+    items:
+      - name: "Docker"
+        aliases: []
+      - name: "Kubernetes"
+        aliases: ["K8s"]
+      - name: "AWS"
+        aliases: []
+  - group: "AI/ML"
+    items:
+      - name: "PyTorch"
+        aliases: []
+      - name: "Hugging Face Transformers"
+        aliases: ["Transformers"]
+
+experience:
+  - id: "exp1"
+    title: "Software Engineer Intern"
+    company: "TechCorp Inc."
+    start: "2023-06"
+    end: "2023-09"
+    bullets:
+      - "Built internal tooling using TypeScript and React, reducing manual workflow time by 40%."
+      - "Automated CI/CD pipelines with GitHub Actions, cutting deployment time in half."
+
+projects:
+  - id: "cnippet"
+    name: "Cnippet"
+    start: "2023-01"
+    end: "2023-06"
+    status: "Completed"
+    stack: "TypeScript, React, Node.js, PostgreSQL"
+    bullets:
+      - id: "cnippet.b01"
+        text: "Designed and built a full-stack code snippet manager with real-time collaboration."
+      - id: "cnippet.b02"
+        text: "Implemented OAuth2 authentication with GitHub and Google providers."
+    facts:
+      - id: "cnippet.f01"
+        text: "Cnippet is a full-stack code snippet manager built with TypeScript, React, Node.js, and PostgreSQL."
+      - id: "cnippet.f02"
+        text: "Real-time collaboration was implemented using WebSockets and operational transformation."
+      - id: "cnippet.f03"
+        text: "OAuth2 authentication supports GitHub and Google providers with JWT session management."
+      - id: "cnippet.f04"
+        text: "The project has 10.4K bookmarks on GitHub and 2.1K stars."
+
+  - id: "uicnippet"
+    name: "Ui.Cnippet"
+    start: "2023-07"
+    end: "2023-12"
+    status: "Live"
+    stack: "TypeScript, React, Electron, SQLite"
+    bullets:
+      - id: "uicnippet.b01"
+        text: "Created a cross-platform desktop companion app for Cnippet with offline support."
+      - id: "uicnippet.b02"
+        text: "Integrated local-first sync engine using SQLite and CRDTs for conflict resolution."
+    facts:
+      - id: "uicnippet.f01"
+        text: "Ui.Cnippet is a cross-platform desktop app built with Electron and TypeScript."
+      - id: "uicnippet.f02"
+        text: "Offline support uses SQLite for local storage and CRDTs for conflict-free sync."
+      - id: "uicnippet.f03"
+        text: "The app synchronizes with the Cnippet web service when online."
+      - id: "uicnippet.f04"
+        text: "Ui.Cnippet reached 5K downloads in its first month on GitHub Releases."
+
+  - id: "designai"
+    name: "DesignAI"
+    start: "2024-01"
+    end: "2024-06"
+    status: "Completed"
+    stack: "Python, PyTorch, FastAPI, React"
+    bullets:
+      - id: "designai.b01"
+        text: "Fine-tuned a diffusion model for UI design generation from text prompts."
+      - id: "designai.b02"
+        text: "Built a REST API with FastAPI serving model inference at 200ms latency."
+    facts:
+      - id: "designai.f01"
+        text: "DesignAI fine-tunes Stable Diffusion XL on a curated dataset of 50K UI designs."
+      - id: "designai.f02"
+        text: "The inference API is built with FastAPI and runs on NVIDIA A100 GPUs."
+      - id: "designai.f03"
+        text: "End-to-end latency from prompt to generated image is 200ms at batch size 1."
+      - id: "designai.f04"
+        text: "The model achieves FID score of 12.3 on the UI benchmark dataset."
+
+lenses:
+  - id: "fullstack"
+    headline: "Full-Stack Engineer (with DevOps)"
+    summary: "Full-stack engineer experienced in TypeScript, React, Node.js, and cloud infrastructure. Builds scalable web applications and developer tooling."
+    skillGroupOrder: ["Languages", "Frameworks", "DevOps", "AI/ML"]
+    projectOrder: ["cnippet", "uicnippet", "designai"]
+    sectionOrder: ["summary", "skills", "projects", "experience", "education"]
+  - id: "ai"
+    headline: "AI Integration Engineer"
+    summary: "AI engineer specializing in integrating ML models into production systems. Experience with diffusion models, LLMs, and MLOps pipelines."
+    skillGroupOrder: ["AI/ML", "Languages", "Frameworks", "DevOps"]
+    projectOrder: ["designai", "cnippet", "uicnippet"]
+    sectionOrder: ["summary", "skills", "projects", "experience", "education"]
