@@ -1,0 +1,39 @@
+lens: "fullstack"
+lensReason: "Matches full-stack requirements"
+skillsToAdd:
+  - group: "Languages"
+    term: "GraphQL"
+  - group: "Frameworks"
+    term: "Vue.js"
+projectEdits:
+  - projectId: "cnippet"
+    removeBulletId: "cnippet.b01"
+    newBullet:
+      text: "Built scalable APIs with GraphQL and TypeScript."
+      sourceFactIds:
+        - "cnippet.f01"
+    approved: true
+  - projectId: "uicnippet"
+    removeBulletId: "uicnippet.b01"
+    newBullet:
+      text: "Created cross-platform desktop app with offline-first sync using SQLite and CRDTs."
+      sourceFactIds:
+        - "uicnippet.f02"
+    approved: true
+  - projectId: "designai"
+    removeBulletId: "designai.b01"
+    newBullet:
+      text: "Fine-tuned diffusion model for UI design generation from text prompts."
+      sourceFactIds:
+        - "designai.f01"
+    approved: true
+projectOrder:
+  - "cnippet"
+  - "uicnippet"
+  - "designai"
+skillGroupOrder:
+  - "Languages"
+  - "Frameworks"
+  - "DevOps"
+  - "AI/ML"
+rejectedSkillTerms: []
