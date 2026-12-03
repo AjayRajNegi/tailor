@@ -1,0 +1,17 @@
+models:
+  - provider: openaiCompat
+    id: "nvidia/nemotron-3-ultra-550b-a55b"
+    baseUrl: "https://integrate.api.nvidia.com/v1"
+    keyEnv: NVIDIA_API_KEY
+    timeoutMs: 120000
+    maxRequestsPerMinute: 30
+  - provider: opencode
+    id: "<an opencode model id>"
+    timeoutMs: 120000
+guard:
+  maxRequiredYears: 2
+banned:
+  terms: ["fresher"]
+  patterns: ["\\b\\d+\\+?\\s*(years?|yrs?)\\b"]
+output:
+  uploadFilename: "Ajay_Raj_Pratap_Singh_Resume.pdf"

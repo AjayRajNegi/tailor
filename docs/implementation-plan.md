@@ -45,7 +45,7 @@ M0b spikes run in parallel with M1-M2 and must finish before M5 and M8.
 - **T0.5** Check-for-tools startup helper: detect `typst`, `pdftotext`,
   `pdfinfo`; print an install hint if missing (architecture §13).
 
-**Done when:** `npm run check` passes on an empty-but-wired project, and a
+**Done when:** `bun run check` passes on an empty-but-wired project, and a
 deliberately added class makes `lint` fail.
 
 ## M0b: Spikes (parallel with M1 and M2)
