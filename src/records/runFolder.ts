@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync, existsSync, copyFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { type RenderData } from "../schemas/run.js";
 import { type Result } from "../render/inspect.js";
 
@@ -8,16 +8,28 @@ export type RunFolderError =
   | { readonly tag: "WriteFailed"; readonly file: string; readonly reason: string };
 
 export type RunFolderResult =
-  | { readonly ok: true; readonly value: { readonly folderPath: string; readonly runId: string } }
+  | {
+      readonly ok: true;
+      readonly value: {
+        readonly folderPath: string;
+        readonly runId: string;
+        readonly folderName: string;
+      };
+    }
+  | { readonly ok: false; readonly error: RunFolderError };
+
+export type RunFileResult =
+  | { readonly ok: true }
   | { readonly ok: false; readonly error: RunFolderError };
 
 export type RunFolderData = {
   readonly jdText: string;
   readonly jdAnalysis: object;
-  readonly proposal: object;
-  readonly approvedEdits: object;
-  readonly renderData: RenderData;
+  readonly proposal?: object;
+  readonly approvedEdits?: object;
+  readonly renderData?: RenderData;
   readonly meta: object;
+  readonly date?: string;
 };
 
 const sanitizeForFilename = (text: string): string =>
@@ -27,11 +39,11 @@ const sanitizeForFilename = (text: string): string =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 50);
 
-const generateRunId = (company: string, role: string): string => {
-  const date = new Date().toISOString().split("T")[0];
+const generateRunId = (company: string, role: string, date?: string): string => {
+  const runDate = date ?? new Date().toISOString().split("T")[0];
   const safeCompany = sanitizeForFilename(company);
   const safeRole = sanitizeForFilename(role);
-  return `${date}_${safeCompany}_${safeRole}`;
+  return `${runDate}_${safeCompany}_${safeRole}`;
 };
 
 const ensureUniqueFolder = (baseDir: string, runId: string): string => {
@@ -51,8 +63,9 @@ export const createRunFolder = (
   runData: RunFolderData,
 ): RunFolderResult => {
   const jdAnalysis = runData.jdAnalysis as { company: string; roleTitle: string };
-  const runId = generateRunId(jdAnalysis.company, jdAnalysis.roleTitle);
+  const runId = generateRunId(jdAnalysis.company, jdAnalysis.roleTitle, runData.date);
   const folderPath = ensureUniqueFolder(baseDir, runId);
+  const folderName = basename(folderPath);
   
   try {
     mkdirSync(folderPath, { recursive: true });
@@ -60,13 +73,20 @@ export const createRunFolder = (
     return { ok: false, error: { tag: "CreateFailed", path: folderPath, reason: String(e) } };
   }
   
-  const files: Array<{ name: string; content: string }> = [
+  const meta = { ...runData.meta, runFolder: folderName };
+  const files: readonly { readonly name: string; readonly content: string }[] = [
     { name: "jd.txt", content: runData.jdText },
     { name: "jd-analysis.json", content: JSON.stringify(runData.jdAnalysis, null, 2) },
-    { name: "proposal.json", content: JSON.stringify(runData.proposal, null, 2) },
-    { name: "approved.json", content: JSON.stringify(runData.approvedEdits, null, 2) },
-    { name: "render-data.json", content: JSON.stringify(runData.renderData, null, 2) },
-    { name: "meta.json", content: JSON.stringify(runData.meta, null, 2) },
+    ...(runData.proposal !== undefined
+      ? [{ name: "proposal.json", content: JSON.stringify(runData.proposal, null, 2) }]
+      : []),
+    ...(runData.approvedEdits !== undefined
+      ? [{ name: "approved.json", content: JSON.stringify(runData.approvedEdits, null, 2) }]
+      : []),
+    ...(runData.renderData !== undefined
+      ? [{ name: "render-data.json", content: JSON.stringify(runData.renderData, null, 2) }]
+      : []),
+    { name: "meta.json", content: JSON.stringify(meta, null, 2) },
   ];
   
   for (const file of files) {
@@ -78,7 +98,22 @@ export const createRunFolder = (
     }
   }
   
-  return { ok: true, value: { folderPath, runId } };
+  return { ok: true, value: { folderPath, runId, folderName } };
+};
+
+export const writeRunMeta = (
+  folderPath: string,
+  meta: object,
+): RunFileResult => {
+  try {
+    writeFileSync(join(folderPath, "meta.json"), JSON.stringify(meta, null, 2));
+    return { ok: true };
+  } catch (e) {
+    return {
+      ok: false,
+      error: { tag: "WriteFailed", file: "meta.json", reason: String(e) },
+    };
+  }
 };
 
 export const copyUploadFile = (

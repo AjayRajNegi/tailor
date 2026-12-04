@@ -1,7 +1,7 @@
 description: Implement an approved task.
 ---
 
-Implement task `T6.1` to `T6.5`.
+Implement task `T8.1` to `T8.2`.
 
 ## Before coding
 
@@ -21,7 +21,7 @@ DO NOT test the code, I will do it myself.
 
 ## Implementation rules
 
-1. Implement `T6.1` to `T6.5`.
+1. Implement `T8.1` to `T8.2`.
 2. Do not implement functionality listed as out of scope.
 3. Preserve existing behavior outside this task.
 4. Do not introduce new dependencies unless the task explicitly
