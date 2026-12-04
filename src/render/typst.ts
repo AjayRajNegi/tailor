@@ -12,22 +12,33 @@ export type Result<T, E> =
   | { readonly ok: true; readonly value: T }
   | { readonly ok: false; readonly error: E };
 
-export const compileTypst = (
-  templatePath: string,
-  data: RenderData,
-  outputDir: string,
-  fontPaths: readonly string[],
-  timeoutMs: number = 60000,
-): Result<string, RenderError> => {
-  const dataPath = join(outputDir, "render-data.json");
-  const pdfPath = join(outputDir, "resume.pdf");
+export type LetterRenderData = {
+  readonly name: string;
+  readonly contactLine: string;
+  readonly salutation: string;
+  readonly paragraphs: readonly string[];
+  readonly signature: string;
+};
 
+const writeDataFile = (
+  dataPath: string,
+  data: unknown,
+): Result<void, RenderError> => {
   try {
     writeFileSync(dataPath, JSON.stringify(data, null, 2));
+    return { ok: true, value: undefined };
   } catch (e) {
     return { ok: false, error: { tag: "WriteFailed", path: dataPath, error: String(e) } };
   }
+};
 
+const compileWithTypst = (
+  templatePath: string,
+  pdfPath: string,
+  outputDir: string,
+  fontPaths: readonly string[],
+  timeoutMs: number,
+): Result<string, RenderError> => {
   const fontPathArgs = fontPaths.flatMap((p) => ["--font-path", p]);
   const ignoreSystemFonts = ["--ignore-system-fonts"];
   const pdfStandard = ["--pdf-standard", "ua-1"];
@@ -85,4 +96,36 @@ export const compileTypst = (
   }
 
   return { ok: true, value: pdfPath };
+};
+
+export const compileTypst = (
+  templatePath: string,
+  data: RenderData,
+  outputDir: string,
+  fontPaths: readonly string[],
+  timeoutMs: number = 60000,
+): Result<string, RenderError> => {
+  const dataPath = join(outputDir, "render-data.json");
+  const pdfPath = join(outputDir, "resume.pdf");
+
+  const writeResult = writeDataFile(dataPath, data);
+  if (!writeResult.ok) return writeResult;
+
+  return compileWithTypst(templatePath, pdfPath, outputDir, fontPaths, timeoutMs);
+};
+
+export const compileLetterTypst = (
+  templatePath: string,
+  data: LetterRenderData,
+  outputDir: string,
+  fontPaths: readonly string[],
+  timeoutMs: number = 60000,
+): Result<string, RenderError> => {
+  const dataPath = join(outputDir, "letter-data.json");
+  const pdfPath = join(outputDir, "letter.pdf");
+
+  const writeResult = writeDataFile(dataPath, data);
+  if (!writeResult.ok) return writeResult;
+
+  return compileWithTypst(templatePath, pdfPath, outputDir, fontPaths, timeoutMs);
 };

@@ -430,3 +430,41 @@ export const formatDiffError = (error: DiffError): string => {
       return `The proposal refers to unknown fact "${error.factId}" in project "${error.projectId}".`;
   }
 };
+
+export type ReviewOutcome =
+  | { readonly tag: "Approved" }
+  | { readonly tag: "Aborted" };
+
+export type ReviewArgs = {
+  readonly io: ApprovalIo;
+  readonly render: () => void;
+  readonly question?: string;
+};
+
+export const reviewDiff = async (args: ReviewArgs): Promise<ReviewOutcome> => {
+  args.render();
+  const question =
+    args.question ?? "Approve this output [a] or abort [q]: ";
+
+  const decide = async (): Promise<ReviewOutcome> => {
+    const answer = (await args.io.ask(question)).trim().toLowerCase();
+
+    switch (answer) {
+      case "a":
+      case "approve":
+      case "y":
+      case "yes":
+        args.io.write("Approved.\n");
+        return { tag: "Approved" };
+      case "q":
+      case "abort":
+        args.io.write("Aborted. No output was written.\n");
+        return { tag: "Aborted" };
+      default:
+        args.io.write("Please enter a or q.\n");
+        return decide();
+    }
+  };
+
+  return decide();
+};

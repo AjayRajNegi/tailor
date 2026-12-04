@@ -44,18 +44,53 @@ export type LetterValidationResult =
 	| { readonly ok: true }
 	| { readonly ok: false; readonly error: LetterValidationError };
 
-const extractTokens = (text: string): readonly string[] => {
-	const numberPattern = /\b\d+(?:\.\d+)?%?\b/g;
-	const datePattern =
-		/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b/gi;
-	const yearPattern = /\b(?:19|20)\d{2}\b/g;
-	const properNounPattern = /\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b/g;
+const MIN_WORDS = 200;
+const MAX_WORDS = 300;
 
-	const patterns = [numberPattern, datePattern, yearPattern, properNounPattern];
+const numericTokenPatterns: readonly RegExp[] = [
+	/\b\d+(?:\.\d+)?%?\b/g,
+	/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b/gi,
+	/\b(?:19|20)\d{2}\b/g,
+];
 
-	return patterns.flatMap((pattern) =>
+const properNounPattern =
+	/\b[A-Z][a-zA-Z0-9]*(?:[.+#/-][a-zA-Z0-9]+)*(?:\s+[A-Z][a-zA-Z0-9]*(?:[.+#/-][a-zA-Z0-9]+)*)*\b/g;
+
+const sentenceBoundaryPattern = /(?:^|[.!?:;]\s+|\n\s*)/g;
+
+export const countLetterWords = (letter: Letter): number =>
+	letter.paragraphs.reduce(
+		(sum, paragraph) =>
+			sum + paragraph.text.split(/\s+/).filter((word) => word.length > 0).length,
+		0,
+	);
+
+const extractNumericTokens = (text: string): readonly string[] =>
+	numericTokenPatterns.flatMap((pattern) =>
 		Array.from(text.matchAll(pattern), (match) => match[0]),
 	);
+
+const sentenceStartIndices = (text: string): ReadonlySet<number> =>
+	new Set(
+		Array.from(
+			text.matchAll(sentenceBoundaryPattern),
+			(match) => (match.index ?? 0) + match[0].length,
+		),
+	);
+
+const extractGroundingTokens = (text: string): readonly string[] => {
+	const starts = sentenceStartIndices(text);
+	return Array.from(text.matchAll(properNounPattern), (match) => {
+		const token = match[0];
+		const index = match.index ?? 0;
+
+		if (starts.has(index)) {
+			const [, ...rest] = token.split(/\s+/);
+			return rest.join(" ");
+		}
+
+		return token;
+	}).filter((token) => token.length > 1);
 };
 
 const tokenExistsInSource = (
@@ -65,6 +100,60 @@ const tokenExistsInSource = (
 	const lowerToken = token.toLowerCase();
 	return sourceTexts.some((text) => text.toLowerCase().includes(lowerToken));
 };
+
+const collectNumericSourceTexts = (profile: Profile): readonly string[] => [
+	...profile.projects.flatMap((project) => [
+		project.stack,
+		...project.facts.map((fact) => fact.text),
+		...project.bullets.map((bullet) => bullet.text),
+	]),
+	...profile.experience.flatMap((entry) => [
+		entry.title,
+		entry.company,
+		entry.start,
+		entry.end,
+		...entry.bullets,
+	]),
+	...profile.education.flatMap((entry) => [
+		entry.institution,
+		entry.degree,
+		entry.score ?? "",
+		entry.start,
+		entry.end,
+	]),
+];
+
+const collectGroundingSourceTexts = (
+	profile: Profile,
+	jdAnalysis: JdAnalysis,
+): readonly string[] => [
+	...profile.projects.flatMap((project) => [
+		project.name,
+		project.stack,
+		...project.facts.map((fact) => fact.text),
+		...project.bullets.map((bullet) => bullet.text),
+	]),
+	...profile.skills.flatMap((group) =>
+		group.items.flatMap((skill) => [skill.name, ...skill.aliases]),
+	),
+	...profile.experience.flatMap((entry) => [
+		entry.title,
+		entry.company,
+		...entry.bullets,
+	]),
+	...profile.education.flatMap((entry) => [entry.institution, entry.degree]),
+	...profile.lenses.flatMap((lens) => [lens.headline, lens.summary]),
+	jdAnalysis.roleTitle,
+	...(jdAnalysis.company !== null ? [jdAnalysis.company] : []),
+	...jdAnalysis.requiredSkills.flatMap((skill) => [
+		skill.term,
+		...(skill.expanded !== undefined ? [skill.expanded] : []),
+	]),
+	...jdAnalysis.preferredSkills.flatMap((skill) => [
+		skill.term,
+		...(skill.expanded !== undefined ? [skill.expanded] : []),
+	]),
+];
 
 export const validateLetterParagraphCount = (
 	letter: Letter,
@@ -85,17 +174,14 @@ export const validateLetterParagraphCount = (
 export const validateLetterWordCount = (
 	letter: Letter,
 ): LetterValidationResult => {
-	const totalWords = letter.paragraphs.reduce(
-		(sum, p) => sum + p.text.split(/\s+/).filter((w) => w.length > 0).length,
-		0,
-	);
-	if (totalWords < 200 || totalWords > 300) {
+	const totalWords = countLetterWords(letter);
+	if (totalWords < MIN_WORDS || totalWords > MAX_WORDS) {
 		return {
 			ok: false,
 			error: {
 				tag: "WordCountOutOfRange",
-				min: 200,
-				max: 300,
+				min: MIN_WORDS,
+				max: MAX_WORDS,
 				actual: totalWords,
 			},
 		};
@@ -123,27 +209,14 @@ export const validateLetterSourceFacts = (
 
 export const validateLetterNumericTokens = (
 	letter: Letter,
-	factIndex: FactIndex,
+	_factIndex: FactIndex,
 	profile: Profile,
 ): LetterValidationResult => {
-	const allFactTexts = profile.projects.flatMap((p) =>
-		p.facts.map((f) => f.text),
-	);
-	const allBulletTexts = profile.projects.flatMap((p) =>
-		p.bullets.map((b) => b.text),
-	);
-	const sourceTexts = [...allFactTexts, ...allBulletTexts];
+	const sourceTexts = collectNumericSourceTexts(profile);
 
 	for (const [i, paragraph] of letter.paragraphs.entries()) {
-		const tokens = extractTokens(paragraph.text);
-		const relevantSourceTexts = paragraph.sourceFactIds
-			.map((id) => factIndex.factMap.get(id)?.text)
-			.filter((t): t is string => !!t);
-
-		for (const token of tokens) {
-			if (
-				!tokenExistsInSource(token, [...relevantSourceTexts, ...sourceTexts])
-			) {
+		for (const token of extractNumericTokens(paragraph.text)) {
+			if (!tokenExistsInSource(token, sourceTexts)) {
 				return {
 					ok: false,
 					error: {
@@ -186,30 +259,11 @@ export const validateLetterGrounding = (
 	profile: Profile,
 	jdAnalysis: JdAnalysis,
 ): LetterValidationResult => {
-	const allFactTexts = profile.projects.flatMap((p) =>
-		p.facts.map((f) => f.text),
-	);
-	const allBulletTexts = profile.projects.flatMap((p) =>
-		p.bullets.map((b) => b.text),
-	);
-	const jdSkills = [
-		...jdAnalysis.requiredSkills.map((s) => s.term.toLowerCase()),
-		...jdAnalysis.preferredSkills.map((s) => s.term.toLowerCase()),
-	];
+	const sourceTexts = collectGroundingSourceTexts(profile, jdAnalysis);
 
 	for (const [i, paragraph] of letter.paragraphs.entries()) {
-		const tokens = extractTokens(paragraph.text);
-
-		for (const token of tokens) {
-			const tokenLower = token.toLowerCase();
-			const inProfile =
-				allFactTexts.some((t) => t.toLowerCase().includes(tokenLower)) ||
-				allBulletTexts.some((t) => t.toLowerCase().includes(tokenLower));
-			const inJD = jdSkills.some(
-				(s) => s.includes(tokenLower) || tokenLower.includes(s),
-			);
-
-			if (!inProfile && !inJD && token.length > 2) {
+		for (const token of extractGroundingTokens(paragraph.text)) {
+			if (!tokenExistsInSource(token, sourceTexts)) {
 				return {
 					ok: false,
 					error: { tag: "ClaimNotGrounded", paragraphIndex: i, claim: token },
@@ -243,4 +297,23 @@ export const validateLetter = (
 	}
 
 	return { ok: true };
+};
+
+export const formatLetterValidationError = (
+	error: LetterValidationError,
+): string => {
+	switch (error.tag) {
+		case "InvalidParagraphCount":
+			return `The letter has ${error.actual} paragraph(s); expected ${error.expected}.`;
+		case "WordCountOutOfRange":
+			return `The letter is ${error.actual} words; it must be between ${error.min} and ${error.max}.`;
+		case "InvalidSourceFactId":
+			return `Paragraph ${error.paragraphIndex + 1} cites unknown fact "${error.factId}".`;
+		case "FabricatedTokenInLetter":
+			return `Paragraph ${error.paragraphIndex + 1} contains "${error.token}", which does not appear in the profile.`;
+		case "BannedTermInLetter":
+			return `Paragraph ${error.paragraphIndex + 1} contains the banned term "${error.term}".`;
+		case "ClaimNotGrounded":
+			return `Paragraph ${error.paragraphIndex + 1} mentions "${error.claim}", which is not in the grounding set.`;
+	}
 };

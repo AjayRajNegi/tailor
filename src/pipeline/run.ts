@@ -117,7 +117,7 @@ export const formatPrivacyNotice = (
     "Nothing else leaves this machine.",
   ].join("\n");
 
-const formatAllModelsFailed = (error: AllModelsFailedError): string =>
+export const formatAllModelsFailed = (error: AllModelsFailedError): string =>
   [
     "All configured models failed:",
     ...error.reasons.map((reason) => {
@@ -130,7 +130,7 @@ const formatAllModelsFailed = (error: AllModelsFailedError): string =>
     }),
   ].join("\n");
 
-const formatPromptError = (error: PromptError): string =>
+export const formatPromptError = (error: PromptError): string =>
   error.tag === "PromptNotFound"
     ? `Prompt file not found: ${error.path}`
     : `Could not read prompt file ${error.path}: ${error.message}`;
@@ -170,17 +170,17 @@ const formatFitError = (error: FitError): string => {
   }
 };
 
-const formatInspectError = (error: InspectError): string =>
+export const formatInspectError = (error: InspectError): string =>
   error.tag === "ToolNotFound"
     ? `${error.tool} is not installed. ${error.hint}`
     : `${error.tool} failed with exit code ${error.exitCode}: ${error.stderr}`;
 
-const formatRunFolderError = (error: RunFolderError): string =>
+export const formatRunFolderError = (error: RunFolderError): string =>
   error.tag === "CreateFailed"
     ? `Could not create run folder ${error.path}: ${error.reason}`
     : `Could not write ${error.file}: ${error.reason}`;
 
-const formatCopyError = (error: {
+export const formatCopyError = (error: {
   readonly tag: "CopyFailed";
   readonly reason: string;
 }): string => `Could not copy file: ${error.reason}`;
