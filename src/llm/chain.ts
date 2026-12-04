@@ -10,6 +10,7 @@ import {
   makeAllModelsFailed,
 } from "./types.js";
 import { makeOpenaiCompatProvider } from "./providers/openaiCompat.js";
+import { makeOpencodeProvider } from "./providers/opencode.js";
 
 export type ChainDeps = {
   readonly sleep?: (ms: number) => Promise<void>;
@@ -70,6 +71,16 @@ export const createProviders = (
   deps: ChainDeps = {},
 ): readonly Provider[] =>
   configs.map((config) => {
+    if (config.provider === "opencode") {
+      const provider = makeOpencodeProvider(config, {
+        env,
+        sleep: deps.sleep,
+        now: deps.now,
+      });
+
+      return withRateLimit(provider, config.maxRequestsPerMinute, deps);
+    }
+
     if (config.provider !== "openaiCompat") {
       return makeUnavailableProvider(
         config.id,
