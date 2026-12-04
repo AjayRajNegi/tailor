@@ -1,0 +1,42 @@
+{
+  "analysis": {
+    "roleTitle": "Full-Stack Engineer",
+    "company": "Acme Inc",
+    "isInternship": false,
+    "requiredYears": 1,
+    "requiredSkills": [
+      { "term": "TypeScript" },
+      { "term": "React" },
+      { "term": "Node.js" },
+      { "term": "GraphQL", "expanded": "Graph Query Language" }
+    ],
+    "preferredSkills": [
+      { "term": "Docker" },
+      { "term": "AWS" },
+      { "term": "Kubernetes" }
+    ]
+  },
+  "lensChoice": {
+    "lens": "fullstack",
+    "reason": "The role centres on TypeScript, React, Node.js, and cloud delivery."
+  },
+  "proposal": {
+    "lens": "fullstack",
+    "lensReason": "The role centres on TypeScript, React, Node.js, and cloud delivery.",
+    "skillsToAdd": [
+      { "group": "Languages", "term": "GraphQL" }
+    ],
+    "projectEdits": [
+      {
+        "projectId": "cnippet",
+        "removeBulletId": "cnippet.b01",
+        "newBullet": {
+          "text": "Built a full-stack snippet manager with real-time collaboration via WebSockets.",
+          "sourceFactIds": ["cnippet.f01", "cnippet.f02"]
+        }
+      }
+    ],
+    "projectOrder": ["cnippet", "uicnippet", "designai"],
+    "skillGroupOrder": ["Languages", "Frameworks", "DevOps", "AI/ML"]
+  }
+}

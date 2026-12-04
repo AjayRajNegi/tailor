@@ -1,0 +1,5 @@
+Acme Inc is hiring a Full-Stack Engineer with 1 year of experience to build and
+maintain web applications. You will work with TypeScript, React, Node.js, and
+GraphQL. Experience with Docker, AWS, and Kubernetes is preferred.
+
+This is a full-time role, not an internship.
