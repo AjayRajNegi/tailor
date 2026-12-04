@@ -6,7 +6,7 @@ models:
     timeoutMs: 120000
     maxRequestsPerMinute: 30
   - provider: opencode
-    id: "<an opencode model id>"
+    id: "opencode/deepseek-v4.1-flash-free"
     timeoutMs: 120000
 guard:
   maxRequiredYears: 2
