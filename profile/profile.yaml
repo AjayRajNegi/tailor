@@ -1,0 +1,210 @@
+basics:
+  name: "Ajay Raj Pratap Singh"
+  email: "ajayrajnegi1608@gmail.com"
+  phone: "+91 8433038283"
+  location: "Pune, India"
+  links:
+    - label: "Portfolio"
+      url: "https://ajayhtml.online"
+    - label: "GitHub"
+      url: "https://github.com/ajayrajnegi"
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/in/ajay-raj-negi-a3713a262/"
+
+education:
+  - institution: "Uttaranchal University Dehradun"
+    degree: "B.Tech in Computer Science (CSE)"
+    start: "2022-08"
+    end: "2026-05"
+    score: "8.5/10"
+  - institution: "Doon Bhawani International Dehradun"
+    degree: "Higher Secondary (CBSE)"
+    start: "2022"
+    end: "2022"
+    score: "87.8%"
+
+skills:
+  - group: "Languages"
+    items:
+      - name: "TypeScript"
+        aliases: ["TS"]
+      - name: "JavaScript"
+        aliases: ["JS"]
+      - name: "Python"
+        aliases: []
+      - name: "C++"
+        aliases: ["Familiar"]
+      - name: "Rust"
+        aliases: ["Familiar"]
+  - group: "Frontend"
+    items:
+      - name: "React"
+        aliases: []
+      - name: "Next.js"
+        aliases: []
+      - name: "Angular"
+        aliases: []
+      - name: "React Native"
+        aliases: []
+      - name: "Three.js"
+        aliases: []
+      - name: "GSAP"
+        aliases: []
+      - name: "Framer-Motion"
+        aliases: ["Framer Motion"]
+  - group: "Backend & DB"
+    items:
+      - name: "Node.js"
+        aliases: []
+      - name: "Laravel"
+        aliases: []
+      - name: "Prisma"
+        aliases: []
+      - name: "PostgreSQL"
+        aliases: []
+      - name: "MongoDB"
+        aliases: []
+      - name: "Better-Auth"
+        aliases: []
+      - name: "REST APIs"
+        aliases: []
+  - group: "DevOps"
+    items:
+      - name: "AWS"
+        aliases: ["ECR", "ECS", "RDS", "EC2", "S3"]
+      - name: "Docker"
+        aliases: []
+      - name: "CI/CD"
+        aliases: []
+      - name: "Linux"
+        aliases: []
+      - name: "Git"
+        aliases: []
+      - name: "Vercel"
+        aliases: []
+      - name: "Cloudflare"
+        aliases: []
+  - group: "AI"
+    items:
+      - name: "LLM integration"
+        aliases: []
+      - name: "Inngest"
+        aliases: []
+      - name: "pi"
+        aliases: []
+      - name: "n8n"
+        aliases: []
+  - group: "Additional"
+    items:
+      - name: "Digital Marketing"
+        aliases: []
+      - name: "SEO"
+        aliases: []
+      - name: "Photography"
+        aliases: []
+      - name: "Video Editing"
+        aliases: []
+
+experience:
+  - id: "exp1"
+    title: "Contract Web Developer"
+    company: "Elite Estates"
+    start: "2025-09"
+    end: "2025-12"
+    bullets:
+      - "Migrated airportporterservice.com from Angular to Next.js to fix poor search visibility; the site now ranks #1 for \"airport porter service.\""
+      - "Built easylease.services, a real-estate marketplace for listing land, apartments, and flats, with owner inquiries routed through an admin panel and real-time chat."
+  - id: "exp2"
+    title: "Contract Full-Stack Developer"
+    company: "REDSAN"
+    start: "2023-10"
+    end: "2025-03"
+    bullets:
+      - "Delivered client full-stack projects (gaiaspace.co.in, grihya.in, somarasa.co.in, maxpowersolution.co.in, xxxrated.in), owning design handoff, development, and deployment."
+      - "Independently designed, developed, and deployed 10+ client websites, web apps, and tools end-to-end, owning the full development lifecycle from architecture to deployment."
+
+projects:
+  - id: "cnippet"
+    name: "Cnippet - Developer Ecosystem"
+    start: "2026-01"
+    end: "Present"
+    status: "Live"
+    stack: "Next.js 16.3, TypeScript, Turborepo, Better-Auth, Prisma, PostgreSQL, Cloudinary, Razorpay, Mux, MDX, Cloudflare R2"
+    bullets:
+      - id: "cnippet.b01"
+        text: "Built a developer ecosystem (UI components, Blocks, Dashboard, Stack, Helm, CDN tooling) in a Turborepo monorepo."
+      - id: "cnippet.b02"
+        text: "Engineered Stack workflows for integrating common application infrastructure and generating Prisma-based admin interfaces with CRUD, permissions, and audit capabilities."
+      - id: "cnippet.b03"
+        text: "Built MDX content and asset infrastructure on Cloudflare R2, Cloudinary, and PostgreSQL for docs and platform services."
+      - id: "cnippet.b04"
+        text: "Cnippet Studio hits 21st.dev with 2.6M+ views and 10.4K bookmarks across Cnippet's components and blocks."
+    facts:
+      - id: "cnippet.f01"
+        text: "Cnippet is a developer ecosystem built with Next.js 16.3, TypeScript, Turborepo, Better-Auth, Prisma, PostgreSQL, Cloudinary, Razorpay, Mux, MDX, and Cloudflare R2."
+      - id: "cnippet.f02"
+        text: "Includes UI components, Blocks, Dashboard, Stack, Helm, and CDN tooling in a Turborepo monorepo."
+      - id: "cnippet.f03"
+        text: "Stack workflows integrate common application infrastructure and generate Prisma-based admin interfaces with CRUD, permissions, and audit capabilities."
+      - id: "cnippet.f04"
+        text: "Cnippet Studio reached 2.6M+ views and 10.4K bookmarks on 21st.dev across components and blocks."
+
+  - id: "uicnippet"
+    name: "Ui.Cnippet - UI Component Library"
+    start: "2026-02"
+    end: "2026-10"
+    status: "Live"
+    stack: "Next.js 16.3, TypeScript, Turborepo, Prisma, PostgreSQL"
+    bullets:
+      - id: "uicnippet.b01"
+        text: "Built and open-sourced (MIT) a library of 97 accessible components and 40+ motion variants, installable in one command via the shaden CLI."
+      - id: "uicnippet.b02"
+        text: "Published library on 21st.dev with 2.3M+ views, 10.4K bookmarks, and 200 components."
+      - id: "uicnippet.b03"
+        text: "Shipped a registry-backed CLI install flow that resolves dependencies and writes editable source into the project, with no wrapper package or lock-in."
+    facts:
+      - id: "uicnippet.f01"
+        text: "Ui.Cnippet is an open-source (MIT) UI component library built with Next.js 16.3, TypeScript, Turborepo, Prisma, and PostgreSQL."
+      - id: "uicnippet.f02"
+        text: "Features 97 accessible components and 40+ motion variants installable in one command via the shaden CLI."
+      - id: "uicnippet.f03"
+        text: "Reached 2.3M+ views, 10.4K bookmarks, and 200 components on 21st.dev."
+      - id: "uicnippet.f04"
+        text: "Uses a registry-backed CLI install flow that writes editable source directly into projects without wrapper lock-in."
+
+  - id: "designai"
+    name: "DesignAI - AI UI Generation Platform"
+    start: "2025-06"
+    end: "2025-12"
+    status: "Live"
+    stack: "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Prisma, PostgreSQL, Kinde, Inngest, OpenRouter, Puppeteer"
+    bullets:
+      - id: "designai.b01"
+        text: "Built an AI-powered UI generation platform that transforms natural-language prompts into multi-screen mobile app interfaces using an asynchronous generation pipeline with OpenRouter API."
+      - id: "designai.b02"
+        text: "Orchestrated screen planning, HTML generation, persistence, and real-time progress updates through Inngest background workflows, supporting 3-4 generated screens per request."
+      - id: "designai.b03"
+        text: "Architected Next.js caching and data-fetching around server-rendered project/history views to minimise redundant database reads while keeping generated content consistent through targeted revalidation."
+    facts:
+      - id: "designai.f01"
+        text: "DesignAI is an AI UI generation platform built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Prisma, PostgreSQL, Kinde, Inngest, OpenRouter, and Puppeteer."
+      - id: "designai.f02"
+        text: "Transforms natural-language prompts into multi-screen mobile app interfaces (3-4 screens per request) via an asynchronous OpenRouter pipeline."
+      - id: "designai.f03"
+        text: "Uses Inngest background workflows for screen planning, HTML generation, persistence, and real-time progress updates."
+      - id: "designai.f04"
+        text: "Optimizes server-rendered project/history views using Next.js caching and targeted revalidation to reduce redundant database reads."
+
+lenses:
+  - id: "fullstack"
+    headline: "Full-Stack Developer, AI Integration & DevOps Engineer"
+    summary: "Results-driven Full-Stack Developer, AI Integration and DevOps Engineer with years of freelancing experience building and shipping production-grade web applications."
+    skillGroupOrder: ["Languages", "Frontend", "Backend & DB", "DevOps", "AI", "Additional"]
+    projectOrder: ["cnippet", "uicnippet", "designai"]
+    sectionOrder: ["summary", "skills", "projects", "experience", "education"]
+  - id: "ai"
+    headline: "AI Integration & Full-Stack Engineer"
+    summary: "Full-stack and AI integration engineer building LLM-powered workflows, asynchronous generation pipelines, and scalable web applications."
+    skillGroupOrder: ["AI", "Languages", "Frontend", "Backend & DB", "DevOps", "Additional"]
+    projectOrder: ["designai", "cnippet", "uicnippet"]
+    sectionOrder: ["summary", "skills", "projects", "experience", "education"]
