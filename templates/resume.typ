@@ -6,8 +6,8 @@
 #set page(paper: "a4", margin: (x: 0.35in, y: 0.3in))
 #set text(font: ("Times New Roman", "Liberation Serif"), size: 10.5pt, lang: "en",
   ligatures: false, hyphenate: false)
-#set par(leading: 0.45em, spacing: 0.45em)
-#set list(indent: 0.7em, body-indent: 0.5em, spacing: 0.45em)
+#set par(leading: 0.55em, spacing: 0.55em)
+#set list(indent: 0.7em, body-indent: 0.5em, spacing: 0.55em)
 #show link: it => if type(it.dest) == str { underline(text(fill: rgb("#0b5394"), it)) } else { it }
 
 #show heading.where(level: 1): it => block(width: 100%, below: 0.35em,
@@ -42,6 +42,9 @@
 
 #let extra = data.skills.find(g => g.group == "Additional")
 
+// Leftover page height is shared between these gaps (0 when the page is full)
+#let gap(weight) = v(weight * 1fr)
+
 #let sections = (
   summary: () => [
     == Summary
@@ -62,14 +65,16 @@
   },
   experience: () => {
     heading(level: 2)[Experience]
-    for e in data.experience {
+    for (n, e) in data.experience.enumerate() {
+      if n > 0 { gap(0.6) }
       dated([#e.title - #e.company], e)
       list(..e.bullets)
     }
   },
   projects: () => {
     heading(level: 2)[Projects]
-    for p in data.projects {
+    for (n, p) in data.projects.enumerate() {
+      if n > 0 { gap(0.8) }
       let status = p.at("status", default: none)
       let url = p.at("url", default: none)
       dated([#p.name #if status != none {
@@ -92,9 +97,13 @@
 // Lens order if compose provides it; anything missing is appended, never dropped
 #let default-order = ("summary", "skills", "experience", "projects", "education")
 #let wanted = data.at("sectionOrder", default: ()).filter(s => s in default-order)
-#for s in wanted + default-order.filter(s => s not in wanted) { (sections.at(s))() }
+#for (n, s) in (wanted + default-order.filter(s => s not in wanted)).enumerate() {
+  if n > 0 { gap(1) }
+  (sections.at(s))()
+}
 
 #if extra != none {
   v(0.5em)
+  gap(0.3)
   [*Added Skills:* #extra.items.map(i => i.name).join(", ")]
 }

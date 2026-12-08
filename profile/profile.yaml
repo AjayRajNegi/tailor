@@ -129,6 +129,7 @@ projects:
     start: "2026-01"
     end: "Present"
     status: "Live"
+    url: "https://www.cnippet.dev/"
     stack: "Next.js 16.3, TypeScript, Turborepo, Better-Auth, Prisma, PostgreSQL, Cloudinary, Razorpay, Mux, MDX, Cloudflare R2"
     bullets:
       - id: "cnippet.b01"
@@ -154,6 +155,7 @@ projects:
     start: "2026-02"
     end: "2026-10"
     status: "Live"
+    url: "https://ui.cnippet.dev/"
     stack: "Next.js 16.3, TypeScript, Turborepo, Prisma, PostgreSQL"
     bullets:
       - id: "uicnippet.b01"
@@ -177,6 +179,7 @@ projects:
     start: "2025-06"
     end: "2025-12"
     status: "Live"
+    url: "https://design.ajayhtml.online/"
     stack: "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Prisma, PostgreSQL, Kinde, Inngest, OpenRouter, Puppeteer"
     bullets:
       - id: "designai.b01"
