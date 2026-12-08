@@ -120,7 +120,7 @@ experience:
     start: "2023-10"
     end: "2025-03"
     bullets:
-      - "Delivered client full-stack projects (gaiaspace.co.in, grihya.in, somarasa.co.in, maxpowersolution.co.in, xxxrated.in), owning design handoff, development, and deployment."
+      - "Delivered client full-stack projects (gaiaspace.co.in, grihya.in, somarasa.co.in, maxpowersolution.co.in), owning design handoff, development, and deployment."
       - "Independently designed, developed, and deployed 10+ client websites, web apps, and tools end-to-end, owning the full development lifecycle from architecture to deployment."
 
 projects:
@@ -157,7 +157,7 @@ projects:
     stack: "Next.js 16.3, TypeScript, Turborepo, Prisma, PostgreSQL"
     bullets:
       - id: "uicnippet.b01"
-        text: "Built and open-sourced (MIT) a library of 97 accessible components and 40+ motion variants, installable in one command via the shaden CLI."
+        text: "Built and open-sourced (MIT) a library of 97 accessible components and 40+ motion variants, installable in one command via the shadcn CLI."
       - id: "uicnippet.b02"
         text: "Published library on 21st.dev with 2.3M+ views, 10.4K bookmarks, and 200 components."
       - id: "uicnippet.b03"
@@ -166,7 +166,7 @@ projects:
       - id: "uicnippet.f01"
         text: "Ui.Cnippet is an open-source (MIT) UI component library built with Next.js 16.3, TypeScript, Turborepo, Prisma, and PostgreSQL."
       - id: "uicnippet.f02"
-        text: "Features 97 accessible components and 40+ motion variants installable in one command via the shaden CLI."
+        text: "Features 97 accessible components and 40+ motion variants installable in one command via the shadcn CLI."
       - id: "uicnippet.f03"
         text: "Reached 2.3M+ views, 10.4K bookmarks, and 200 components on 21st.dev."
       - id: "uicnippet.f04"

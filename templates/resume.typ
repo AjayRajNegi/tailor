@@ -1,99 +1,100 @@
-// resume.typ - ATS-parseable single-column resume template
-// Reads render-data.json from the same directory
+#let data = json("render-data.json")
+#let show-headline = false // your current resume has none
+#let grey = luma(110)
 
-#set page(paper: "us-letter", margin: 1in)
-#set text(font: "Arial", size: 11pt, ligatures: false)
-#set par(justify: false, leading: 0.65em)
+#set document(title: data.basics.name + " - Resume", author: data.basics.name)
+#set page(paper: "a4", margin: (x: 0.35in, y: 0.3in))
+#set text(font: ("Times New Roman", "Liberation Serif"), size: 10.5pt, lang: "en",
+  ligatures: false, hyphenate: false)
+#set par(leading: 0.45em, spacing: 0.45em)
+#set list(indent: 0.7em, body-indent: 0.5em, spacing: 0.45em)
+#show link: it => if type(it.dest) == str { underline(text(fill: rgb("#0b5394"), it)) } else { it }
 
-#let render-data = json("render-data.json")
+#show heading.where(level: 1): it => block(width: 100%, below: 0.35em,
+  align(center, text(size: 15pt, it.body)))
+#show heading.where(level: 2): it => block(width: 100%, above: 0.85em, below: 0.5em,
+  stroke: (bottom: 0.6pt), inset: (bottom: 2.5pt), text(size: 12pt, it.body))
+#show heading.where(level: 3): set text(size: 10.7pt)
+#show heading.where(level: 3): set block(above: 0.85em, below: 0.4em)
 
-#let basics = render-data.basics
-#let headline = render-data.headline
-#let summary = render-data.summary
-#let education = render-data.education
-#let skills = render-data.skills
-#let projects = render-data.projects
-#let experience = render-data.experience
-#let is-internship = render-data.isInternship
-
-#set document(title: basics.name + " Resume", author: basics.name)
-
-// Helper: section heading
-#let section-heading(title) = [
-  #set text(size: 13pt, weight: 700)
-  #upper(title)
-]
-
-// Helper: contact line
-#let contact-line(basics) = basics.email + " | " + basics.phone + " | " + basics.location + (if basics.links.len() > 0 { " | " + basics.links.map(l => l.label + ": " + l.url).join(" | ") } else { "" })
-
-// Helper: skill group
-#let skill-group(group) = {
-  set par(spacing: 0.3em)
-  group.group + ": " + group.items.map(s => s.name).join(", ")
+// "2025-09" -> "Sep 2025"; "2022" and "Present" pass through
+#let months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+#let date(s) = {
+  let p = s.split("-")
+  if p.len() < 2 { s } else { months.at(int(p.at(1)) - 1) + " " + p.at(0) }
 }
+#let range-of(a, b) = if a == b { date(a) } else { date(a) + " – " + date(b) }
+#let dated(left, e) = heading(level: 3)[#left #h(1fr)
+  #text(weight: "regular", style: "italic", fill: grey, range-of(e.start, e.end))]
 
-// Helper: project entry - using content blocks with #() for expressions
-#let project-entry(project) = [
-  #set par(spacing: 0.5em)
-  #strong(project.name) #h(1fr) #(project.start + " - " + project.end) "\n"
-  #project.stack "\n"
-  #project.bullets.map(b => "• " + b.text).join("\n")
-]
+// Header
+#let portfolio = data.basics.links.find(l => l.label == "Portfolio")
+#heading(level: 1, data.basics.name)
+#align(center, {
+  if show-headline and "headline" in data [#data.headline \ ]
+  (
+    data.basics.location,
+    data.basics.phone,
+    link("mailto:" + data.basics.email, data.basics.email),
+    ..data.basics.links.filter(l => l.label != "Portfolio").map(l => link(l.url, l.label)),
+  ).join[#h(0.7em)|#h(0.7em)]
+})
 
-// Helper: experience entry
-#let experience-entry(exp) = [
-  #set par(spacing: 0.5em)
-  #strong(exp.title) #h(1fr) #(exp.start + " - " + exp.end) "\n"
-  #strong(exp.company) "\n"
-  #exp.bullets.map(b => "• " + b).join("\n")
-]
+#let extra = data.skills.find(g => g.group == "Additional")
 
-// Helper: education entry
-#let education-entry(edu) = [
-  #set par(spacing: 0.3em)
-  #strong(edu.institution) #h(1fr) #(edu.start + " - " + edu.end) "\n"
-  #(edu.degree + (if edu.score != none { ", " + edu.score } else { "" }))
-]
+#let sections = (
+  summary: () => [
+    == Summary
+    #data.summary
+    #if portfolio != none [Portfolio: #link(portfolio.url, portfolio.url.replace("https://", ""))]
+  ],
+  skills: () => {
+    heading(level: 2)[Skills]
+    for g in data.skills.filter(g => g.group != "Additional") {
+      let familiar = g.items.filter(i => "Familiar" in i.at("aliases", default: ()))
+      let main = g.items.filter(i => i not in familiar).map(i => {
+        // only AWS aliases are sub-services worth printing; others are synonyms
+        if i.name == "AWS" and i.aliases.len() > 0 { "AWS (" + i.aliases.join(", ") + ")" } else { i.name }
+      }).join(", ")
+      let tail = if familiar.len() > 0 { " | Familiar with " + familiar.map(i => i.name).join(", ") }
+      par[*#g.group:* #main#tail]
+    }
+  },
+  experience: () => {
+    heading(level: 2)[Experience]
+    for e in data.experience {
+      dated([#e.title - #e.company], e)
+      list(..e.bullets)
+    }
+  },
+  projects: () => {
+    heading(level: 2)[Projects]
+    for p in data.projects {
+      let status = p.at("status", default: none)
+      let url = p.at("url", default: none)
+      dated([#p.name #if status != none {
+        text(weight: "regular", if url != none { link(url, status) } else [(#status)])
+      }], p)
+      block(below: 0.45em, text(size: 9.4pt, style: "italic", fill: grey)[*Tech Stack:* #p.stack])
+      list(..p.bullets.map(b => if type(b) == str { b } else { b.text }))
+    }
+  },
+  education: () => {
+    heading(level: 2)[Education]
+    for e in data.education {
+      heading(level: 3, e.degree)
+      let label = if e.score.ends-with("%") { "Percentage" } else { "CGPA" }
+      pad(left: 2.8em, text(fill: grey)[#e.institution | #range-of(e.start, e.end) | *#label:* #e.score])
+    }
+  },
+)
 
-#let name = basics.name
+// Lens order if compose provides it; anything missing is appended, never dropped
+#let default-order = ("summary", "skills", "experience", "projects", "education")
+#let wanted = data.at("sectionOrder", default: ()).filter(s => s in default-order)
+#for s in wanted + default-order.filter(s => s not in wanted) { (sections.at(s))() }
 
-// ===== DOCUMENT STARTS HERE =====
-
-// Name
-#set text(size: 18pt, weight: 700)
-#v(0.2em)
-#name
-
-// Headline (for internship tone, uses JD role title)
-#set text(size: 12pt, weight: 400)
-#v(0.6em)
-#headline
-
-// Contact line
-#contact-line(basics)
-
-// Summary
-#section-heading("Summary")
-#summary
-
-// Conditional section order based on internship tone
-#if is-internship [
-  #section-heading("Education")
-  #education.map(education-entry).join("\n\n")
-  #section-heading("Skills")
-  #skills.map(skill-group).join("\n")
-  #section-heading("Projects")
-  #projects.map(project-entry).join("\n\n")
-  #section-heading("Experience")
-  #experience.map(experience-entry).join("\n\n")
-] else [
-  #section-heading("Skills")
-  #skills.map(skill-group).join("\n")
-  #section-heading("Projects")
-  #projects.map(project-entry).join("\n\n")
-  #section-heading("Experience")
-  #experience.map(experience-entry).join("\n\n")
-  #section-heading("Education")
-  #education.map(education-entry).join("\n\n")
-]
+#if extra != none {
+  v(0.5em)
+  [*Added Skills:* #extra.items.map(i => i.name).join(", ")]
+}

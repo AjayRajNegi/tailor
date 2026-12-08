@@ -56,6 +56,7 @@ export const ProjectSchema = z.object({
   start: z.string().min(1),
   end: z.string().min(1),
   status: z.string().optional(),
+  url: z.string().url().optional(),
   stack: z.string().min(1),
   bullets: z.array(BulletSchema).default([]),
   facts: z.array(FactSchema).default([]),

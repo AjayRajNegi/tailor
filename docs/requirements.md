@@ -252,6 +252,5 @@ These are data tasks, not software tasks, but the system depends on them.
      counts. Confirm whether this is a copy error or a double count.
    - Ui.Cnippet is marked "Live" but has an end date of Oct 2026.
    - Stray double periods in two bullets.
-   - Decide whether `xxxrated.in` stays in the (frozen) REDSAN entry.
 3. Provide a free model API key (NVIDIA) and keep the opencode setup as a
    fallback.

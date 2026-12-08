@@ -101,6 +101,7 @@ export const RenderDataSchema = z.object({
     start: z.string().min(1),
     end: z.string().min(1),
     status: z.string().optional(),
+    url: z.string().url().optional(),
     stack: z.string().min(1),
     bullets: z.array(z.object({ id: z.string().min(1), text: z.string().min(1) })).default([]),
   })).min(1),
@@ -113,6 +114,7 @@ export const RenderDataSchema = z.object({
     bullets: z.array(z.string().min(1)).default([]),
   })).default([]),
   isInternship: z.boolean(),
+  sectionOrder: z.array(z.enum(["summary", "skills", "projects", "experience", "education"])).optional(),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;

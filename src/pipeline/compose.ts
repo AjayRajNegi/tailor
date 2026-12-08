@@ -116,6 +116,7 @@ export const compose = (
   
   const headline = lens.headline;
   const summary = lens.summary;
+  const sectionOrder = lens.sectionOrder;
   
   return {
     basics: profile.basics,
@@ -126,5 +127,6 @@ export const compose = (
     projects: reorderedProjects as RenderData["projects"],
     experience: profile.experience,
     isInternship,
+    sectionOrder,
   };
 };
